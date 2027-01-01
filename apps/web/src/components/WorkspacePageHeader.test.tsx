@@ -23,12 +23,9 @@ describe("detailsToggleInsetClass", () => {
 });
 
 describe("WorkspacePageHeader", () => {
-  it("keeps chat actions and the sidebar toggle clear of native window controls", () => {
-    const css = NodeFS.readFileSync(
-      new URL("../styles/sidebar-layout.css", import.meta.url),
-      "utf8",
-    );
+  const css = NodeFS.readFileSync(new URL("../styles/sidebar-layout.css", import.meta.url), "utf8");
 
+  it("keeps chat actions and the sidebar toggle clear of native window controls", () => {
     const inset = css.match(
       /\[data-sidebar-experiment\]\s*\{[^}]*--workspace-controls-right:\s*([^;]+);/,
     )?.[1];
@@ -36,6 +33,11 @@ describe("WorkspacePageHeader", () => {
     expect(inset).toMatch(/^max\(/);
     expect(inset).toContain("var(--workspace-native-controls-inset)");
     expect(inset).toContain("env(safe-area-inset-right)");
+  });
+
+  it("reserves a row above panel titles for the fixed toggle under a window overlay", () => {
+    expect(css).toContain(".wco [data-sidebar-experiment] [data-details-column]:has(> header)");
+    expect(css).toContain("padding-top: var(--workspace-topbar-height)");
   });
 
   it("applies the toggle inset after the default right padding", () => {

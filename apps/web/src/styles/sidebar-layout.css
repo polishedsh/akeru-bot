@@ -94,6 +94,10 @@
 }
 
 @media (min-width: 981px) {
+  .wco [data-sidebar-experiment] [data-details-column]:has(> header) {
+    padding-top: var(--workspace-topbar-height);
+  }
+
   [data-sidebar-experiment]
     > [data-slot="sidebar-inset"]:has(
       + aside:is(:not([aria-hidden="true"]), [data-state="closing"])
