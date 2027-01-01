@@ -14,7 +14,7 @@ describe("detailsToggleInsetClass", () => {
   });
 
   it("reserves it only below the inline breakpoint while the desktop panel is open", () => {
-    expect(detailsToggleInsetClass(true)).toBe(`max-[980px]:${TOGGLE_INSET}`);
+    expect(detailsToggleInsetClass(true)).toBe(`max-[981px]:${TOGGLE_INSET}`);
   });
 
   it("adds nothing on pages without a details panel", () => {
@@ -38,6 +38,22 @@ describe("WorkspacePageHeader", () => {
   it("reserves a row above panel titles for the fixed toggle under a window overlay", () => {
     expect(css).toContain(".wco [data-sidebar-experiment] [data-details-column]:has(> header)");
     expect(css).toContain("padding-top: var(--workspace-topbar-height)");
+  });
+
+  it("releases the window inset at the same rate as the details panel opens", () => {
+    const motion = NodeFS.readFileSync(new URL("../styles/motion.css", import.meta.url), "utf8");
+
+    const timing = motion.match(
+      /aside\[data-details-panel\]\[data-state="opening"\]\s*\{\s*transition: width ([^;]+);/,
+    )?.[1];
+
+    const start = motion.match(/@keyframes release-details-inset\s*\{\s*from\s*\{([^}]+)/)?.[1];
+
+    expect(timing).toBeDefined();
+    expect(start).toContain("var(--workspace-controls-right)");
+    expect(start).toContain("var(--workspace-titlebar-control-size)");
+    expect(motion).toContain(':has(+ aside[data-details-panel][data-state="opening"])');
+    expect(motion).toContain(`animation: release-details-inset ${timing}`);
   });
 
   it("applies the toggle inset after the default right padding", () => {
