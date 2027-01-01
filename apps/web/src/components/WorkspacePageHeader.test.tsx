@@ -1,3 +1,5 @@
+import * as NodeFS from "node:fs";
+
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vite-plus/test";
 
@@ -21,6 +23,21 @@ describe("detailsToggleInsetClass", () => {
 });
 
 describe("WorkspacePageHeader", () => {
+  it("keeps chat actions and the sidebar toggle clear of native window controls", () => {
+    const css = NodeFS.readFileSync(
+      new URL("../styles/sidebar-layout.css", import.meta.url),
+      "utf8",
+    );
+
+    const inset = css.match(
+      /\[data-sidebar-experiment\]\s*\{[^}]*--workspace-controls-right:\s*([^;]+);/,
+    )?.[1];
+
+    expect(inset).toMatch(/^max\(/);
+    expect(inset).toContain("var(--workspace-native-controls-inset)");
+    expect(inset).toContain("env(safe-area-inset-right)");
+  });
+
   it("applies the toggle inset after the default right padding", () => {
     const markup = renderToStaticMarkup(<WorkspacePageHeader detailsPanelOpen={false} />);
     expect(markup).toContain(TOGGLE_INSET);
