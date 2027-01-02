@@ -72,7 +72,7 @@
   aside[data-details-panel][data-state="opening"] {
     transition: width var(--duration-slow) var(--ease-smooth-out);
   }
-  [data-workspace-header][data-details-open] {
+  [data-workspace-header][data-details-opening] {
     transition:
       padding-left 200ms linear,
       padding-right var(--duration-slow) var(--ease-smooth-out);
@@ -131,7 +131,7 @@
   .motion-segment-pill,
   aside[data-details-panel],
   aside[data-details-panel] > [data-details-column],
-  [data-workspace-header][data-details-open],
+  [data-workspace-header][data-details-opening],
   [data-sidebar-experiment] > [data-slot="sidebar-inset"],
   :is([data-slot="menu-popup"], [data-slot="select-popup"]) {
     transition: none;

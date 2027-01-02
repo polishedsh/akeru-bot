@@ -21,9 +21,10 @@ function prefersReducedMotion(): boolean {
  * keeps the card join styled and `open` means the panel has settled, which
  * fixed overlays like the browser webview wait for. `toggled` stays false until
  * the user first opens or closes it, so entrance motion skips the initial mount.
- * Pass `onTransitionEnd` to the aside.
+ * Pass `onTransitionEnd` to the aside, or to another element that moves with the
+ * panel along with the `property` it transitions.
  */
-export function useDetailsPanelState(open: boolean) {
+export function useDetailsPanelState(open: boolean, property = "width") {
   const [lastOpen, setLastOpen] = useState(open);
   const [moving, setMoving] = useState(false);
   const [toggled, setToggled] = useState(false);
@@ -50,7 +51,7 @@ export function useDetailsPanelState(open: boolean) {
   }, [moving, open]);
 
   const onTransitionEnd = (event: TransitionEvent<HTMLElement>) => {
-    if (event.target !== event.currentTarget || event.propertyName !== "width") return;
+    if (event.target !== event.currentTarget || event.propertyName !== property) return;
     setMoving(false);
   };
 

@@ -48,21 +48,12 @@ describe("WorkspacePageHeader", () => {
     )?.[1];
 
     const release = motion.match(
-      /\n {2}\[data-workspace-header\]\[data-details-open\]\s*\{\s*transition:([^;]+);/,
+      /\n {2}\[data-workspace-header\]\[data-details-opening\]\s*\{\s*transition:([^;]+);/,
     )?.[1];
 
     expect(timing).toBeDefined();
     expect(release).toBeDefined();
     expect(release).toContain(`padding-right ${timing}`);
-  });
-
-  it("marks the header only while the details panel is open, so closing restores the inset at once", () => {
-    const open = renderToStaticMarkup(<WorkspacePageHeader detailsPanelOpen />);
-    const closed = renderToStaticMarkup(<WorkspacePageHeader detailsPanelOpen={false} />);
-
-    expect(open).toContain("data-details-open");
-    expect(closed).not.toContain("data-details-open");
-    expect(renderToStaticMarkup(<WorkspacePageHeader />)).not.toContain("data-details-open");
   });
 
   it("applies the toggle inset after the default right padding", () => {
