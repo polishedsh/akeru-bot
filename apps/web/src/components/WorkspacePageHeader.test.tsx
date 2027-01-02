@@ -40,20 +40,29 @@ describe("WorkspacePageHeader", () => {
     expect(css).toContain("padding-top: var(--workspace-topbar-height)");
   });
 
-  it("releases the window inset at the same rate as the details panel opens", () => {
+  it("releases the toggle inset at the same rate as the details panel opens", () => {
     const motion = NodeFS.readFileSync(new URL("../styles/motion.css", import.meta.url), "utf8");
 
     const timing = motion.match(
       /aside\[data-details-panel\]\[data-state="opening"\]\s*\{\s*transition: width ([^;]+);/,
     )?.[1];
 
-    const start = motion.match(/@keyframes release-details-inset\s*\{\s*from\s*\{([^}]+)/)?.[1];
+    const release = motion.match(
+      /\n {2}\[data-workspace-header\]\[data-details-open\]\s*\{\s*transition:([^;]+);/,
+    )?.[1];
 
     expect(timing).toBeDefined();
-    expect(start).toContain("var(--workspace-controls-right)");
-    expect(start).toContain("var(--workspace-titlebar-control-size)");
-    expect(motion).toContain(':has(+ aside[data-details-panel][data-state="opening"])');
-    expect(motion).toContain(`animation: release-details-inset ${timing}`);
+    expect(release).toBeDefined();
+    expect(release).toContain(`padding-right ${timing}`);
+  });
+
+  it("marks the header only while the details panel is open, so closing restores the inset at once", () => {
+    const open = renderToStaticMarkup(<WorkspacePageHeader detailsPanelOpen />);
+    const closed = renderToStaticMarkup(<WorkspacePageHeader detailsPanelOpen={false} />);
+
+    expect(open).toContain("data-details-open");
+    expect(closed).not.toContain("data-details-open");
+    expect(renderToStaticMarkup(<WorkspacePageHeader />)).not.toContain("data-details-open");
   });
 
   it("applies the toggle inset after the default right padding", () => {

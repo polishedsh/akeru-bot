@@ -65,15 +65,6 @@
    only eases while opening or closing, so browser expand and collapse stay
    instant for the fixed webview overlay. */
 
-@keyframes release-details-inset {
-  from {
-    padding-right: calc(
-      var(--workspace-controls-right) + var(--workspace-titlebar-control-size) +
-        var(--workspace-titlebar-control-gap)
-    );
-  }
-}
-
 @media (min-width: 981px) {
   aside[data-details-panel] {
     width: var(--details-width);
@@ -81,10 +72,10 @@
   aside[data-details-panel][data-state="opening"] {
     transition: width var(--duration-slow) var(--ease-smooth-out);
   }
-  .wco
-    [data-slot="sidebar-inset"]:has(+ aside[data-details-panel][data-state="opening"])
-    [data-workspace-header] {
-    animation: release-details-inset var(--duration-slow) var(--ease-smooth-out);
+  [data-workspace-header][data-details-open] {
+    transition:
+      padding-left 200ms linear,
+      padding-right var(--duration-slow) var(--ease-smooth-out);
   }
   aside[data-details-panel]:is([data-state="closing"], [data-state="closed"]) {
     width: 0;
@@ -140,6 +131,7 @@
   .motion-segment-pill,
   aside[data-details-panel],
   aside[data-details-panel] > [data-details-column],
+  [data-workspace-header][data-details-open],
   [data-sidebar-experiment] > [data-slot="sidebar-inset"],
   :is([data-slot="menu-popup"], [data-slot="select-popup"]) {
     transition: none;

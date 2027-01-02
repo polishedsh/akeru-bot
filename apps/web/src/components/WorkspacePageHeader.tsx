@@ -32,6 +32,7 @@ export function WorkspacePageHeader({
   return (
     <header
       data-workspace-header=""
+      data-details-open={detailsPanelOpen ? "" : undefined}
       className={cn(
         "flex h-(--workspace-topbar-height) min-h-(--workspace-topbar-height) shrink-0 items-center gap-3 pl-safe-left-0.75rem pr-safe-right-0.75rem transition-padding-left duration-200 ease-linear motion-reduce:transition-none sm:pl-safe-left-1.25rem sm:pr-safe-right-1.25rem",
         electron && "drag-region",
