@@ -31,7 +31,10 @@
 
 [data-sidebar-experiment] {
   --workspace-controls-top: calc(0.5rem + 1px);
-  --workspace-controls-right: calc(env(safe-area-inset-right) + 1.25rem);
+  --workspace-controls-right: max(
+    var(--workspace-native-controls-inset),
+    env(safe-area-inset-right) + 1.25rem
+  );
   --shell-card-shadow: 0 1px 2px rgb(0 0 0 / 4%), 0 4px 12px -6px rgb(0 0 0 / 7%);
   /* Resolved here, before the sidebar re-bases --card (to pure black in dark),
      so the panel card and the main card share one surface. */
@@ -91,6 +94,10 @@
 }
 
 @media (min-width: 981px) {
+  .wco [data-sidebar-experiment] [data-details-column]:has(> header) {
+    padding-top: var(--workspace-topbar-height);
+  }
+
   [data-sidebar-experiment]
     > [data-slot="sidebar-inset"]:has(
       + aside:is(:not([aria-hidden="true"]), [data-state="closing"])

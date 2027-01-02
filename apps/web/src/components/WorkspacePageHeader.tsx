@@ -2,6 +2,7 @@ import type { ComponentPropsWithoutRef } from "react";
 
 import { cn } from "../lib/utils";
 import { COLLAPSED_SIDEBAR_TITLEBAR_INSET_CLASS } from "../workspaceTitlebar";
+import { useDetailsPanelState } from "./roster/useDetailsPanelState";
 
 /**
  * Right inset for a header that a details panel toggle floats over. The toggle
@@ -12,7 +13,7 @@ export function detailsToggleInsetClass(detailsPanelOpen: boolean | undefined): 
   if (detailsPanelOpen === undefined) return null;
 
   return detailsPanelOpen
-    ? "max-[980px]:pr-[calc(var(--workspace-controls-right)+var(--workspace-titlebar-control-size)+var(--workspace-titlebar-control-gap))]!"
+    ? "max-[981px]:pr-[calc(var(--workspace-controls-right)+var(--workspace-titlebar-control-size)+var(--workspace-titlebar-control-gap))]!"
     : "pr-[calc(var(--workspace-controls-right)+var(--workspace-titlebar-control-size)+var(--workspace-titlebar-control-gap))]!";
 }
 
@@ -29,9 +30,15 @@ export function WorkspacePageHeader({
   /** Set on pages with a bot or group details panel so its toggle never covers header actions. */
   readonly detailsPanelOpen?: boolean;
 }) {
+  // Tracks the header's own padding, so a resize or a panel that settles first
+  // never starts or cuts short the release.
+  const details = useDetailsPanelState(detailsPanelOpen ?? false, "padding-right");
+
   return (
     <header
       data-workspace-header=""
+      data-details-opening={details.state === "opening" ? "" : undefined}
+      onTransitionEnd={details.onTransitionEnd}
       className={cn(
         "flex h-(--workspace-topbar-height) min-h-(--workspace-topbar-height) shrink-0 items-center gap-3 pl-safe-left-0.75rem pr-safe-right-0.75rem transition-padding-left duration-200 ease-linear motion-reduce:transition-none sm:pl-safe-left-1.25rem sm:pr-safe-right-1.25rem",
         electron && "drag-region",
